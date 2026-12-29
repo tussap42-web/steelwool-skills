@@ -33,25 +33,29 @@ Unit tests are green. Linter is quiet. You are 5 seconds from merging a checkout
 
 ---
 
-## The 5 Skills (v1.0)
+## The 5 Skills + Numeric Remote (`SW0`–`SW5`)
 
-| Dirty Pan (What Burns Hours) | Skill | When It Fires |
-| :--- | :--- | :--- |
-| Agent loops 10 times patching the same bug and breaks working files | **[`two-strike-break`](./skills/two-strike-break/SKILL.md)** | After 2 consecutive failed mutating attempts toward the same user goal |
-| Logs look clean at 03:00 AM while `catch {}` or unchecked `fetch` returns `[]` | **[`catch-detox`](./skills/catch-detox/SKILL.md)** | Auditing AI code, error paths, or diffs across JS/TS, Python, Go, Rust, Java |
-| Agent silently guesses `DELETE` / auth / billing rules — or asks 15 questions | **[`assumption-radar`](./skills/assumption-radar/SKILL.md)** | Underspecified feature touching deletion, auth, money, schema, or external side effects |
-| Green unit tests hide double-charges, half-crashes, or rollback breaks | **[`ghost-diff`](./skills/ghost-diff/SKILL.md)** | Pre-commit / pre-merge review of backend, data, auth, payment, or migration diffs |
-| Agent hallucinates old SDK methods, `@deprecated` APIs, or fake CLI flags | **[`api-truthcheck`](./skills/api-truthcheck/SKILL.md)** *(v1.0 redesigned)* | New file imports, fast-moving major versions (Zod v4, Next 15+), non-trivial CLI flags |
+You don't need to remember skill names — type a 3-character code (`SW1`–`SW5` or `SW0`) anytime:
+
+| Code | Skill | Dirty Pan (What Burns Hours) | When It Fires |
+| :---: | :--- | :--- | :--- |
+| **`SW1`** | **[`two-strike-break`](./skills/two-strike-break/SKILL.md)** | Agent loops 10 times patching the same bug and breaks working files | After 2 consecutive failed mutating attempts toward the same user goal |
+| **`SW2`** | **[`ghost-diff`](./skills/ghost-diff/SKILL.md)** | Green unit tests hide double-charges, half-crashes, or rollback breaks | Pre-commit / pre-merge review of backend, data, auth, payment, or migration diffs |
+| **`SW3`** | **[`assumption-radar`](./skills/assumption-radar/SKILL.md)** | Agent silently guesses `DELETE` / auth / billing rules — or asks 15 questions | Underspecified feature touching deletion, auth, money, schema, or external side effects |
+| **`SW4`** | **[`catch-detox`](./skills/catch-detox/SKILL.md)** | Logs look clean at 03:00 AM while `catch {}` or unchecked `fetch` returns `[]` | Auditing AI code, error paths, or diffs across JS/TS, Python, Go, Rust, Java |
+| **`SW5`** | **[`api-truthcheck`](./skills/api-truthcheck/SKILL.md)** | Agent hallucinates old SDK methods, `@deprecated` APIs, or fake CLI flags | New file imports, fast-moving major versions (Zod v4, Next 15+), non-trivial CLI flags |
+| **`SW0`** | *(Full Pre-Ship)* | Final sanity sweep before shipping a feature | Runs **`SW4` (`catch-detox`) + `SW2` (`ghost-diff`)** back-to-back |
 
 ---
 
-## Recommended `AGENTS.md` Two-Liner
+## Recommended `AGENTS.md` Snippet
 
-Skills trigger on demand, but two of them shine brightest mid-session when anchored in your repo's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see [`AGENTS.snippet.md`](./AGENTS.snippet.md)):
+Drop this into your repo's `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` (see [`AGENTS.snippet.md`](./AGENTS.snippet.md)) to enable mid-session guardrails and `SW0`–`SW5` shortcuts:
 
 ```markdown
 - Before writing code for any feature touching deletion, auth, billing, migrations, or external side effects, run `assumption-radar`.
 - If a fix or failing check persists after 2 mutating attempts toward the same goal, stop immediately and run `two-strike-break`.
+- Shortcuts: `SW1`=two-strike-break, `SW2`=ghost-diff, `SW3`=assumption-radar, `SW4`=catch-detox, `SW5`=api-truthcheck, `SW0`=catch-detox+ghost-diff.
 ```
 
 ---
